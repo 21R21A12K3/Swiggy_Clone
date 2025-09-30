@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'category_item.dart';
 
@@ -16,7 +18,6 @@ class CategoryList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // 🔹 Heading
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
           child: Text(
@@ -25,10 +26,8 @@ class CategoryList extends StatelessWidget {
                 fontSize: 20,fontFamily: 'poppins', fontWeight: FontWeight.bold, color: Colors.black),
           ),
         ),
-
-        // 🔹 Horizontal Scroll
         SizedBox(
-          height: 100, // adjust height for medium icons + text
+          height: 100, 
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: categories.length,
@@ -41,8 +40,7 @@ class CategoryList extends StatelessWidget {
                 child: Column(
                   children: [
                     CircleAvatar(
-                      radius: 28, // medium size
-                      // ignore: deprecated_member_use
+                      radius: 28, 
                       backgroundColor: item.color.withOpacity(0.2),
                       child: Icon(item.icon, color: item.color, size: 28),
                     ),

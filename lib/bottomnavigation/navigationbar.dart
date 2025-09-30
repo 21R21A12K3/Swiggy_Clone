@@ -5,7 +5,11 @@ class CustomBottomNavBar extends StatelessWidget {
   final int selectedIndex;
   final Function(int) onTapped;
 
-  const CustomBottomNavBar({super.key, required this.selectedIndex, required this.onTapped});
+  const CustomBottomNavBar({
+    super.key,
+    required this.selectedIndex,
+    required this.onTapped,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -50,13 +54,18 @@ class CustomBottomNavBar extends StatelessWidget {
                     Icon(
                       LucideIcons.zap,
                       size: 25,
-                      color: selectedIndex == 2 ? selectedColor : unselectedColor,
+                      color: selectedIndex == 2
+                          ? selectedColor
+                          : unselectedColor,
                     ),
                     Positioned(
                       top: 2,
                       right: 0,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 1,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.red,
                           borderRadius: BorderRadius.circular(7),
@@ -64,12 +73,13 @@ class CustomBottomNavBar extends StatelessWidget {
                         child: const Text(
                           "10 min",
                           style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 5,
-                              fontWeight: FontWeight.bold),
+                            color: Colors.white,
+                            fontSize: 5,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
                 const SizedBox(height: 4),
@@ -78,10 +88,11 @@ class CustomBottomNavBar extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 10,
                     color: selectedIndex == 2 ? selectedColor : unselectedColor,
-                    fontWeight:
-                        selectedIndex == 2 ? FontWeight.bold : FontWeight.normal,
+                    fontWeight: selectedIndex == 2
+                        ? FontWeight.bold
+                        : FontWeight.normal,
                   ),
-                )
+                ),
               ],
             ),
           ),
@@ -99,9 +110,10 @@ class CustomBottomNavBar extends StatelessWidget {
                 Text(
                   '99',
                   style: TextStyle(
-                      color: selectedIndex == 3 ? selectedColor : unselectedColor,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 15),
+                    color: selectedIndex == 3 ? selectedColor : unselectedColor,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                  ),
                 ),
                 const SizedBox(width: 2),
                 Icon(
@@ -154,8 +166,9 @@ class CustomBottomNavBar extends StatelessWidget {
               fontSize: 10,
               fontFamily: 'poppins',
               color: selectedIndex == index ? selectedColor : unselectedColor,
-              fontWeight:
-                  selectedIndex == index ? FontWeight.bold : FontWeight.normal,
+              fontWeight: selectedIndex == index
+                  ? FontWeight.bold
+                  : FontWeight.normal,
             ),
           ),
         ],

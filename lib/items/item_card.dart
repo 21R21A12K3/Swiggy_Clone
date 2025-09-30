@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'items.dart';
 
@@ -19,12 +21,10 @@ class _RestaurantCardState extends State<RestaurantCard> {
       padding: const EdgeInsets.only(bottom: 6.0),
       child: Stack(
         children: [
-          // 🔹 Card with top & side shadow
           PhysicalModel(
             color: Colors.white,
             borderRadius: BorderRadius.circular(16),
-            elevation: 6, // shadow strength
-            // ignore: deprecated_member_use
+            elevation: 6, 
             shadowColor: Colors.grey.withOpacity(0.5),
             clipBehavior: Clip.antiAliasWithSaveLayer,
             child: Container(
@@ -34,7 +34,6 @@ class _RestaurantCardState extends State<RestaurantCard> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    // 🔹 Left: Image + Favorite + Banner
                     Stack(
                       children: [
                         ClipRRect(
@@ -91,10 +90,7 @@ class _RestaurantCardState extends State<RestaurantCard> {
                         ),
                       ],
                     ),
-
                     const SizedBox(width: 5),
-
-                    // 🔹 Right: Text
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -177,8 +173,6 @@ class _RestaurantCardState extends State<RestaurantCard> {
               ),
             ),
           ),
-
-          // 🔹 3-dot Menu at top-right of card
           Positioned(
             top: 20,
             right: 20,

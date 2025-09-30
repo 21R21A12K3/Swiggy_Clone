@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'restaurant_item.dart';
 
@@ -12,7 +14,6 @@ class RestaurantList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // 🔸 Section Title
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
           child: Text(
@@ -25,8 +26,6 @@ class RestaurantList extends StatelessWidget {
             ),
           ),
         ),
-
-        // 🔸 Horizontal Scroll List
         SizedBox(
           height: 260,
           child: ListView.builder(
@@ -37,12 +36,11 @@ class RestaurantList extends StatelessWidget {
               final item = items[index];
               return Container(
                 width: 150,
-                margin: const EdgeInsets.only(right: 14, bottom: 12), // space below
+                margin: const EdgeInsets.only(right: 14, bottom: 12),
                 child: PhysicalModel(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
-                  elevation: 6, // shadow strength
-                  // ignore: deprecated_member_use
+                  elevation: 6,
                   shadowColor: Colors.grey.withOpacity(0.5),
                   clipBehavior: Clip.antiAliasWithSaveLayer,
                   child: Container(
@@ -53,7 +51,6 @@ class RestaurantList extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // 🔸 Image with price overlay
                         Stack(
                           children: [
                             ClipRRect(
@@ -77,7 +74,6 @@ class RestaurantList extends StatelessWidget {
                                   vertical: 4,
                                 ),
                                 decoration: BoxDecoration(
-                                  // ignore: deprecated_member_use
                                   color: Colors.black.withOpacity(0.7),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
@@ -93,8 +89,6 @@ class RestaurantList extends StatelessWidget {
                             ),
                           ],
                         ),
-
-                        // 🔸 Text Info
                         Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,

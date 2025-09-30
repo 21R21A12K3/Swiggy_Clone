@@ -1,5 +1,3 @@
-// restaurant_item.dart
-
 class RestaurantItems {
   final String imageUrl;
   final String tag;

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class CategoryItem {
   final IconData icon;
   final String name;
-  final Color color; // optional for icon background
+  final Color color;
 
   CategoryItem({
     required this.icon,

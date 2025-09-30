@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:flutter/services.dart';
-import 'package:swiggy/item_card.dart';
-import 'package:swiggy/items.dart';
-import 'package:swiggy/navigationbar.dart';
-import 'restaurant_list.dart';
-import 'restaurant_item.dart';
-import 'category_list.dart';
-import 'category_item.dart';
+import 'package:swiggy/items/item_card.dart';
+import 'package:swiggy/items/items.dart';
+import 'package:swiggy/bottomnavigation/navigationbar.dart';
+import 'restaurantItems/restaurant_list.dart';
+import 'restaurantItems/restaurant_item.dart';
+import 'category/category_list.dart';
+import 'category/category_item.dart';
 
 void main() {
   SystemChrome.setSystemUIOverlayStyle(
@@ -34,18 +34,16 @@ class MyApp extends StatelessWidget {
 }
 
 class HomeScreen extends StatefulWidget {
-  // Replace with asset/network image widgets for production
   final List<IconData> leftIcons = [
-    Icons.local_dining, // KFC
-    Icons.local_pizza, // Pizza Hut
-    Icons.fastfood, // McD
+    Icons.local_dining,
+    Icons.local_pizza,
+    Icons.fastfood,
   ];
   final List<IconData> rightIcons = [
-    Icons.local_pizza, // Domino's
-    Icons.lunch_dining, // BurgerKing
-    Icons.ramen_dining, // Subway
+    Icons.local_pizza,
+    Icons.lunch_dining,
+    Icons.ramen_dining,
   ];
-  // Sample Data
   final List<RestaurantItem> popularItems = [
     RestaurantItem(
       name: "Hyderabadi Biryani",
@@ -137,7 +135,6 @@ class HomeScreen extends StatefulWidget {
     ),
   ];
 
-  // Another list
   final List<RestaurantItem> trendingItems = [
     RestaurantItem(
       name: "Pasta Alfredo",
@@ -243,9 +240,6 @@ class HomeScreen extends StatefulWidget {
   ];
 
   final List<RestaurantItems> restaurants = [
-    // Existing ones (Burger, Biryani, Pizza, Shawarma, etc.) ...
-
-    // 🍝 Pasta Alfredo
     RestaurantItems(
       imageUrl:
           "https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg",
@@ -259,8 +253,6 @@ class HomeScreen extends StatefulWidget {
       distance: "6.3 km",
       bannerText: "60% OFF",
     ),
-
-    // 🌮 Tacos
     RestaurantItems(
       imageUrl:
           "https://www.themealdb.com/images/media/meals/ypxvwv1505333929.jpg",
@@ -274,8 +266,6 @@ class HomeScreen extends StatefulWidget {
       distance: "7.0 km",
       bannerText: "UPTO 120",
     ),
-
-    // 🐟 Fish Curry
     RestaurantItems(
       imageUrl: "https://www.themealdb.com/images/media/meals/1520084413.jpg",
       tag: "Free Delivery",
@@ -288,8 +278,6 @@ class HomeScreen extends StatefulWidget {
       distance: "11.1 km",
       bannerText: "20% OFF",
     ),
-
-    // 🥗 Caesar Salad
     RestaurantItems(
       imageUrl:
           "https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg",
@@ -303,8 +291,6 @@ class HomeScreen extends StatefulWidget {
       distance: "5.8 km",
       bannerText: "70% OFF",
     ),
-
-    // 🍤 Prawns Fry
     RestaurantItems(
       imageUrl: "https://www.themealdb.com/images/media/meals/1525873040.jpg",
       tag: "Buy 1 Get 1",
@@ -317,8 +303,6 @@ class HomeScreen extends StatefulWidget {
       distance: "3.8 km",
       bannerText: "₹100 OFF",
     ),
-
-    // 🥟 Momos
     RestaurantItems(
       imageUrl: "https://www.themealdb.com/images/media/meals/1529444830.jpg",
       tag: "All items at ₹99",
@@ -331,8 +315,6 @@ class HomeScreen extends StatefulWidget {
       distance: "4.9 km",
       bannerText: "30% OFF",
     ),
-
-    // 🍛 Butter Chicken
     RestaurantItems(
       imageUrl:
           "https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg",
@@ -346,8 +328,6 @@ class HomeScreen extends StatefulWidget {
       distance: "8.3 km",
       bannerText: "AT ₹119",
     ),
-
-    // 🥖 Garlic Bread
     RestaurantItems(
       imageUrl:
           "https://www.themealdb.com/images/media/meals/xqvyqr1511638875.jpg",
@@ -361,8 +341,6 @@ class HomeScreen extends StatefulWidget {
       distance: "2.7 km",
       bannerText: "60% OFF",
     ),
-
-    // 🍨 Ice Cream Sundae
     RestaurantItems(
       imageUrl: "https://www.themealdb.com/images/media/meals/1550441882.jpg",
       tag: "60% OFF up to ₹200",
@@ -375,8 +353,6 @@ class HomeScreen extends StatefulWidget {
       distance: "6.9 km",
       bannerText: "₹120 OFF",
     ),
-
-    // 🥩 Steak
     RestaurantItems(
       imageUrl:
           "https://www.themealdb.com/images/media/meals/yyrrxr1511816289.jpg",
@@ -405,9 +381,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    currentItems = List.from(
-      widget.popularItems,
-    ); // use your global popularItems
+    currentItems = List.from(widget.popularItems);
   }
 
   void toggle10MinDelivery() {
@@ -417,7 +391,7 @@ class _HomeScreenState extends State<HomeScreen> {
         currentTitle = "10 Mins Delivery";
         currentItems = widget.popularItems.where((item) {
           final price = int.tryParse(item.price.replaceAll("₹", ""));
-          return price != null && price < 200; // returns a bool
+          return price != null && price < 200;
         }).toList();
       } else {
         currentTitle = "Popular Restaurants";
@@ -429,12 +403,11 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white, // keep scaffold white
+      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
             children: [
-              // 🔹 Blue background until ORDER NOW
               Container(
                 width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(
@@ -450,7 +423,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 child: Column(
                   children: [
-                    // 🔸 Location Row
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -501,10 +473,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 16),
-
-                    // 🔸 Search Row  Veg Filter
                     Row(
                       children: [
                         Expanded(
@@ -569,10 +538,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 20),
-
-                    // 🔸 Brand Icons Row
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -618,10 +584,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 14),
-
-                    // 🔸 Title  Subtitle
                     const Text(
                       "Meals at just ₹99",
                       style: TextStyle(
@@ -641,10 +604,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-
                     const SizedBox(height: 14),
-
-                    // 🔸 Order Now Button
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
@@ -671,8 +631,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
               ),
-
-              // 🔹 Other Sections (offers, restaurants, etc.)
               Padding(
                 padding: const EdgeInsets.only(top: 22, left: 18, right: 18),
                 child: Container(
@@ -683,7 +641,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   child: Row(
                     children: [
-                      // 🔹 First button
                       Expanded(
                         child: GestureDetector(
                           onTap: toggle10MinDelivery,
@@ -710,10 +667,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                       ),
-
                       const SizedBox(width: 8),
-
-                      // 🔹 Second button
                       Expanded(
                         child: GestureDetector(
                           onTap: toggle10MinDelivery,
@@ -776,19 +730,17 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-              // Add below filter chips section
               LayoutBuilder(
                 builder: (context, constraints) {
-                  // Decide number of columns based on screen width
                   int getCrossAxisCount(BuildContext context) {
                     double width = MediaQuery.of(context).size.width;
 
                     if (width < 600) {
-                      return 1; // 📱 Mobile → 2 per row
+                      return 1;
                     } else if (width < 1200) {
-                      return 2; // 💻 Small Tablet → 3 per row
+                      return 2;
                     } else {
-                      return 3; // 🖥️ Web/Large screen → 4 per row
+                      return 3;
                     }
                   }
 
@@ -800,7 +752,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       crossAxisCount: getCrossAxisCount(context),
                       crossAxisSpacing: 16,
                       mainAxisSpacing: 16,
-                      childAspectRatio: 1.5, // adjust card width/height ratio
+                      childAspectRatio: 1.5,
                     ),
                     itemBuilder: (context, index) {
                       final item = widget.restaurants[index];
